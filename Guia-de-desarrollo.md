@@ -1,6 +1,4 @@
-La presente guía pretende servir de ayuda en el desarrollo de plugins para Mapea4.  
-
-Para realizar esta labor, el [paquete de desarrollo de plugins](https://github.com/sigcorporativo-ja/Mapea4-dev) simplifica en gran medida el trabajo a realizar, al automatizar las tareas de creación de estructura y contenido base del plugin. Partimos de la base de que el desarrollador ha usado dicho paquete para crear la estructura de su plugin, y dispone ya por tanto de los ficheros que se describen en esta guía.
+El [paquete de desarrollo de plugins](https://github.com/sigcorporativo-ja/Mapea4-dev) simplifica en gran medida el trabajo del programador, al automatizar la creación de estructura y contenido base del plugin. Partimos de la base de que se ha usado dicho paquete para crear la estructura del plugin, siguiendo las instrucciones del fichero [README.MD](https://github.com/sigcorporativo-ja/Mapea4-dev/blob/master/README.md), y de que se dispone ya por tanto de los ficheros que se describen en esta guía.
 
 **Fachada e implementación**  
 
