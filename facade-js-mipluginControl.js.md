@@ -49,6 +49,7 @@ Y devolvemos la compilación de dicha plantilla especificando su nombre y extens
     return ctrlDiv;
   };  
   ```  
+Es probable que la vista del control deba tener eventos asociados cuando se interactúa con ella. Para saber más sobre cómo gestionarlos: [gestión de eventos](https://github.com/sigcorporativo-ja/Mapea4-dev/wiki/eventos).  
 
 **> getActivationButton**  
 Este método devuelve el elemento HTML que representará el botón que activará y desactivará el control. Recibe el HTML generado por _createView_. En nuestro ejemplo, es un botón con id “m-miplugincontrol-button”:  
