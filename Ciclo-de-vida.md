@@ -27,7 +27,9 @@ Conocida la estructura que organiza los paneles, plugins y controles, veamos aho
   * Asigna su variable mapa.
   * Llama a su método createView(map).
     * Una vez creada la vista, para gestionar eventos puede llamar a addEvents(html)
-  * Si el control tendrá activación/desactivación, llama a manageActivation(html).
+  * Llama a manageActivation(html)
+    * Asigna a this.element_ el html resultante de crear la vista.
+    * Si el control tendrá activación/desactivación, lo gestiona.
   * Añade al mapa su implementación - impl.addTo(map)
   * Lanza M.evt.ADDED_TO_MAP  
 
