@@ -21,9 +21,9 @@ goog.inherits(M.control.miPluginControl, M.Control);
 
 ```
 **> createView**  
-Con este método devolveremos el html que compone el control. Puede implementarse de dos formas:
+Con este método generamos la vista del control, que además es parámetro de salida. Puede implementarse de dos formas:
   
-1. La forma recomendada es haciendo uso de **templates de [handlebars](http://handlebarsjs.com/)**. Creamos un template en la [carpeta templates](https://github.com/fbma/Mapea4-dev/wiki/templates-miplugin.html) del plugin.  
+1. La forma recomendada es haciendo uso de **templates de [handlebars](http://handlebarsjs.com/)**. Creamos un template en la [carpeta templates](https://github.com/sigcorporativo-ja/Mapea4-dev/wiki/templates-miplugin.html) del plugin.  
 Y devolvemos la compilación de dicha plantilla especificando su nombre y extensión al método _M.template.compile_:
   ```javascript
   // OPCION A: Compilar el template indicando unicamente su nombre, para que lo incluya
