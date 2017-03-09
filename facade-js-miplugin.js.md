@@ -25,8 +25,8 @@ Así lo anterior quedaría:
 M.plugin.miPlugin = (function() {
 
    this.name = 'miPlugin';
-   this.facadeMap_ = null;
-   this.control_ = null;
+   this.map_ = null;
+   this.controls_ = new Array();
    this.panel_ = null;
 	
    goog.base(this);
@@ -44,11 +44,11 @@ Será llamado una vez que se añada al mapa. Este es el método principal de un 
 Por ejemplo, si nuestro plugin contendrá un control, en este método será donde lo creemos y lo añadamos al mapa:  
 ```javascript  
 M.plugin.miPlugin.prototype.addTo = function(map) {
-   // Inicializamos controles 
-   this.control_ = new M.control.miPluginControl();
-   map.addControls([this.control]);
+   // Inicializamos controles;
+   this.controls_.push(new M.control.miPluginControl());
    // Guardamos referencia al mapa contenedor
-   this.facadeMap_ = map;
+   this.map_ = map;
+   this.map_.addControls(this.controls_);
 };
 ```  
 Si el plugin dispone de un Panel, al añadir el control al mismo, este lo añadrirá a su vez al mapa, por lo que no tendremos que hacerlo explícitamente:
@@ -61,32 +61,23 @@ Si el plugin dispone de un Panel, al añadir el control al mismo, este lo añadr
         });
     }
   // esto asigna a su vez el panel al control
-  this.panel_.addControls(this.control_);
+  this.panel_.addControls(this.controls_);
   this.map_.addPanels(this.panel_);
 ```  
-Es recomendable que después de añadir el plugin al mapa, se lance el evento M.evt.ADDED_TO_MAP. Cada plugin, en función de su lógica interna, deberá hacer unas u otras comprobaciones previas (¿están inicializados los controles internos? etc.). Por ejemplo:
-```javascript  
-var this_ = this;
-  // Cuando el control se haya añadido al mapa, lanzo el evento
-  this.control_.on(M.evt.ADDED_TO_MAP, function (){
-       this_.fire(M.evt.ADDED_TO_MAP);} );
-};
-```
+Es recomendable que después de añadir el plugin al mapa, se lance el evento **M.evt.ADDED_TO_MAP**. Cada plugin, en función de su lógica interna, deberá hacer unas u otras comprobaciones previas (¿están inicializados los controles internos? etc.). 
 
 **> destroy**  
 Este método será ejecutado cuando el plugin sea removido del mapa. Es decir, será en este método donde tendremos que deshacer los cambios que realizó dicho plugin. Por ejemplo, para el caso anterior, tendremos que eliminar el control personalizado del mapa:  
 ```javascript  
 M.plugin.miPlugin.prototype.destroy = function(map) {
-   this.facadeMap_.removeControls([miControl]);
-   this.facadeMap_ = null;
+   this.map_.removeControls([miControl]);
+   this.map_ = null;
 };
 ```
-**> getControl**  
+**> getControls**  
 Dar acceso a los posibles controles internos desde fuera del plugin es opcional, el desarrollador deberá evaluar si es necesario o si facilita su uso.  
 ```javascript  
-M.plugin.miPlugin.prototype.getControl = function() {
-   if(this.control_){
-    return this.control_;
-   }
+M.plugin.miPlugin.prototype.getControls = function() {
+    return this.controls_;
 };
 ```
