@@ -6,7 +6,7 @@
 &nbsp;[facade/js/miPluginControl.js](https://github.com/sigcorporativo-ja/Mapea4-dev/wiki/facade-js-mipluginControl.js)  
 &nbsp;[facade/assets/css/miplugin.css](https://github.com/sigcorporativo-ja/Mapea4-dev/wiki/facade-assets-css-miplugin.css)  
 **impl**  
-&nbsp;[impl/_ol3_/js/miPluginControl.js](https://github.com/sigcorporativo-ja/Mapea4-dev/wiki/impl-js-mipluginControl.js)  
+&nbsp;[impl/_ol_/js/miPluginControl.js](https://github.com/sigcorporativo-ja/Mapea4-dev/wiki/impl-js-mipluginControl.js)  
 **template**  
 &nbsp;[templates/miplugin.html](https://github.com/sigcorporativo-ja/Mapea4-dev/wiki/templates-miplugin.html)  
 **desarrollo**  
