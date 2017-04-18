@@ -1,4 +1,4 @@
-Una vez definida la fachada del plugin, hay que desarrollar las distintas implementaciones que se deseen: _ol3_, _leaflet_, etc. Recordemos que la fachada recogía la lógica no dependiente de la librería de mapas, que se usaba exclusivamente en la implementación.  
+Una vez definida la fachada del plugin, hay que desarrollar las distintas implementaciones que se deseen: _ol_, _leaflet_, etc. Recordemos que la fachada recogía la lógica no dependiente de la librería de mapas, que se usaba exclusivamente en la implementación.  
 
 ## mipluginControl.js  
 
@@ -15,7 +15,7 @@ goog.inherits(M.impl.control.miPluginControl, M.impl.Control);
 **> addTo**  
 Define la forma de añadir el control con la implementación que estamos usando. Este método recibe el _mapa_ y el _html_ del control que habíamos definido previamente en el _createView_ de la fachada del control.  
 
-Por ejemplo, si la implementación usada es OL3, inciamos el control con OL3 y lo añadimos al mapa con su método específico:  
+Por ejemplo, si la implementación usada es OpenLayers, inciamos el control con OL y lo añadimos al mapa con su método específico:  
 ```javascript 
 M.impl.control.miPluginControl.prototype.addTo = function(map, html) {
   this.facadeMap_ = map;
