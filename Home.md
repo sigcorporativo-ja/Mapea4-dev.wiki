@@ -12,4 +12,8 @@ Por tanto, a la hora de desarrollar un plugin es muy importante llevar a cabo to
 
 Las dependencias entre los distintos componentes que desarrollemos de nuestro plugin (controles, capas, etc) se gestionan a través de la librería _closure_ de Google.  
 
-La definición del plugin y todos sus componentes colgarán del namespace _M_, sin embargo, las dependencias se establecerán a partir del namespace _P_ ya que de lo contrario, el plugin renombrará la librería de Mapea al compilar.
+La definición del plugin y todos sus componentes colgarán del namespace _M_, sin embargo, las dependencias se establecerán a partir del namespace _P_ ya que de lo contrario, el plugin renombrará la librería de Mapea al compilar.  
+
+**Referencias**  
+
+Por último destacar que, como complemento a esta guía, el desarrollador siempre tendrá de referencia el código fuente de los plugins ya desarrollados para Mapea: https://github.com/sigcorporativo-ja/Mapea4/wiki/Plugins
