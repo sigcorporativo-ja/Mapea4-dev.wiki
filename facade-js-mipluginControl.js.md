@@ -52,6 +52,19 @@ Y devolvemos la compilación de dicha plantilla especificando su nombre y extens
   
 Es probable que la vista del control deba tener eventos asociados cuando se interactúa con ella. Para saber más sobre cómo gestionarlos: [gestión de eventos](https://github.com/sigcorporativo-ja/Mapea4-dev/wiki/eventos).  
 
+Otro aspecto importante de este método es que recibe como parámetro de entrada el mapa al que pertenecerá. En caso de que nuestro control necesite acceder al mismo y sus características, podemos inicializar una variable interna para que haga referencia a dicho mapa, y así esté disponible desde cualquier punto del control en su fachada:  
+```javascript  
+  M.control.miPluginControl.prototype.createView = function(map) {
+    this.facadeMap_ = map;
+    ...
+  };  
+
+ M.control.miPluginControl.prototype.otraFuncion(){
+    var nivelZoom = this.facadeMap_.getZoom();
+    ...
+ }
+``` 
+
 **> getActivationButton**  
 Este método devuelve el elemento HTML que representará el botón que activará y desactivará el control. Recibe el HTML generado por _createView_. En nuestro ejemplo, es un botón con id “m-miplugincontrol-button”:  
 ```javascript  
