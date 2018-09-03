@@ -33,11 +33,7 @@ var selector = html.querySelector('select#SelectEscala');
       }, this);
 ```  
 
-_Ejemplo 2_ - Supongamos que queremos además gestionar el evento de selección de escala en el select. Añadiríamos a lo anterior lo siguiente:  
-```javascript  
-goog.events.listen(intBtn, goog.events.EventType.CLICK, this.selectEscala(), false, this);
-```  
-El uso de la librería closure para la gestión de eventos ofrece una serie de [ventajas](https://developers.google.com/closure/library/docs/events_tutorial), pero no es la única opción. Otra manera de hacer lo anterior:  
+_Ejemplo 2_ - Supongamos que queremos además gestionar el evento de selección de escala en el select. Añadiríamos a lo anterior lo siguiente:    
 ```javascript
  var this_ = this;  
  selector.addEventListener('change', function(e) {
